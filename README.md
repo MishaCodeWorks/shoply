@@ -32,7 +32,7 @@
 1. Клонуйте репозиторій:
 
    ```bash
-   git clone https://github.com/USERNAME/shoply.git
+   git clone https://github.com/MishaCodeWorks/shoply.git
    ```
 
 2. Перейдіть до папки проєкту:
