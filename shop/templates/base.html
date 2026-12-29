@@ -1,0 +1,46 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<script src="{% static 'js/script.js' %}" defer></script>
+
+<header class="toolbar">
+    <div class="left-panel">
+        <a href="{% url 'home' %}">Shoply</a>
+        <a href="{% url 'home' %}">Каталог</a>
+    </div>
+    <div class="right-panel">
+        <a href="{% url 'cart' %}">Кошик</a>
+        <a href="{% url 'profile' %}">Профіль</a>
+    </div>
+</header>
+
+<div class="page-layout">
+    {% block sidebar %}
+    <aside class="sidebar">
+        <button class="menu-toggle" type="button" onclick="toggleSidebar()">☰</button>
+        <div class="categories-list" id="categories-list">
+            {% for category in categories %}
+                {% if not category.parent_category %}
+                    <button type="button" class="parent-btn">{{category.name}}</button>
+                    <div class="children-list">
+                        {% for child in category.children.all %}
+                            <a href="{% url 'category' child.id %}" class="children-list-a">{{child.name}}</a>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+    </aside>
+    {% endblock %}
+
+    <main class="main-content">
+        {% if messages %}
+            {% for message in messages %}
+                <p class="message {{ message.tags }}">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+
+        {% block content %}
+        {% endblock %}
+    </main>
+</div>
+

@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="products-grid">
+    {% for product in products %}
+    <a href="{% url 'product_detail' product.id %}" class="product">
+        <img src="{{ product.image.url }}" alt="{{ product.name }}">
+        <p>{{ product.name }}</p>
+        <p>{{ product.price }} $</p>
+    </a>
+    {% endfor %}
+</div>
+
+{% endblock %}

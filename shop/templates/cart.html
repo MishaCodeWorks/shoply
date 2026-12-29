@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block sidebar %}
+{% endblock %}
+
+{% block content %}
+    {% for product in products %}
+        <div class="cart-item">
+            <p>{{product.name}}</p>
+            <p>{{product.price}} $</p>
+            <p>{{product.quantity}}</p>
+
+            <form class="cart-item-minus" method="POST" action="{% url 'cart_delete' product.id %}">
+                {% csrf_token %}
+                <button type="submit">-</button>
+            </form>
+
+            <form class="cart-item-plus" method="POST" action="{% url 'cart_add' product.id %}">
+                {% csrf_token %}
+                <button type="submit">+</button>
+            </form>
+        </div>
+    {% endfor %}
+
+    {% if user.is_authenticated %}
+    <p class="cart-TotalSum">Вся сума: {{ total_price }}</p>
+    <a href="{% url 'checkout' %}" class="btn-cart-buy">Оформити замовлення</a>
+
+
+
+
+    <button type="button" id="open-cart-clear">Очистити кошик</button>
+    <div id="clear-modal" class="clear-modal" hidden>
+            <div class="cart-clear-content">
+                <h2>Очистити весь вміст кошика?</h2>
+                <p>Ви впевнені, що хочете очистити повністю свій кошик?</p>
+                <button type="button" class="cart-clear-no" id="cart-clear-no">Скасувати</button>
+                <form action="{% url 'cart_clear' %}" method="POST">
+                    {% csrf_token %}
+                    <button type="submit" class="cart-clear-yes">Так, очистити</button>
+                </form>
+            </div>
+    </div>
+
+    {% else %}
+    <p>Ваш кошик порожній. Щоб додати товар у кошик, потрібно увійти або зареєструватися.</p>
+    <a class="cart-a-log" href="{% url 'login' %}">Login</a>
+    <a class="cart-a-reg" href="{% url 'register' %}">Register</a>
+    {% endif %}
+
+
+{% endblock %}

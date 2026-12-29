@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block sidebar %}
+{% endblock %}
+
+{% block content %}
+    <div class="profile-title">
+        <h1 class="my_profile_h1">Мій профіль</h1>
+    </div>
+
+    <div class="profile-info">
+        <p>Ім'я: {{ user.username }}</p>
+        <p>Електронна пошта: {{ user.email }}</p>
+    </div>
+
+    <div class="edit-profile">
+        <a href="{% url 'edit_profile' %}">Редагувати профіль</a>
+    </div>
+
+    <div class="my_orders">
+        <a class="my_orders-a" href="{% url 'my_orders' %}">Мої замовлення</a>
+    </div>
+
+    <div class="profile-logout">
+
+        <button type="button" id="open-logout-modal">Вийти</button>
+
+        <div id="logout-modal" class="logout-modal" hidden>
+            <div class="logout-modal-content">
+                <h2>Вийти з акаунта?</h2>
+                <p>Ви впевнені, що хочете вийти зі свого профілю?</p>
+                <button type="button" class="logout-modal-no">Скасувати</button>
+                <form action="{% url 'logout' %}" method="POST">
+                    {% csrf_token %}
+                    <button type="submit" class="logout-modal-yes">Так, вийти</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}

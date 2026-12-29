@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block sidebar %}
+{% endblock %}
+
+{% block content %}
+    <h1 class="order-cart-title">Мої замовлення</h1>
+    {% for order in orders %}
+        <div class="order-cart">
+            <p class="order-cart-num">Товар №{{order.id}}</p>
+            <p>Дата: {{order.created_at}}</p>
+            <p>Сума: {{order.total_price}}$</p>
+            <p>Статус: {{order.get_status_display}}</p>
+            <p class="order-item-title">Що входить у замовлення</p>
+            {% for item in order.items.all %}
+                <p class="order-item-name">{{item.product.name}}</p>
+                <p class="order-item-quantity">Кількість: {{item.quantity}}</p>
+                <p class="order-item-price">Ціна: {{item.price}}</p>
+                <p class="order-item-total">Разом: {{item.calculation}}</p>
+            {% endfor %}
+        </div>
+
+    {% empty %}
+        <p class="order-cart-empty-p">У вас поки немає замовлень</p>
+    {% endfor %}
+{% endblock %}

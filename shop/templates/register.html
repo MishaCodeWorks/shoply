@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block sidebar %}
+{% endblock %}
+
+{% block content %}
+<form method="POST">
+    {% csrf_token %}
+    <h1 class="register-info_h1">Registration</h1>
+    <div class="register-info">
+        <label for="username">Name:</label>
+        <input type="text" id="username" name="username" placeholder="Enter name" value="{{ form.username.value|default_if_none:'' }}">
+        {% for error in form.username.errors %}
+            <p class="error">{{ error }}</p>
+        {% endfor %}
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" placeholder="Enter Email" value="{{ form.email.value|default_if_none:'' }}">
+        {% for error in form.email.errors %}
+            <p class="error">{{ error }}</p>
+        {% endfor %}
+
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password1" placeholder="Enter Password">
+        {% for error in form.password.errors %}
+            <p class="error">{{ error }}</p>
+        {% endfor %}
+
+        <label for="password2">Confirm password:</label>
+        <input type="password" id="password2" name="password2" placeholder="Confirm password">
+        {% for error in form.password2.errors %}
+            <p class="error">{{ error }}</p>
+        {% endfor %}
+
+        <button class="edit-register-btn" type="submit">Continue</button>
+        <a class="edit-register-button" href="{% url 'login' %}">Sign In</a>    </div>
+</form>
+{% endblock %}

@@ -1,0 +1,35 @@
+{%  extends 'base.html' %}
+
+{% block sidebar %}
+{% endblock %}
+
+{% block content %}
+<div class="checkout">
+    <div class="checkout-info">
+        <form method="post" action="{%  url 'checkout' %}">
+            {% csrf_token %}
+            <div class="checkout-field">
+                <label for="first_name">Введіть ім'я</label>
+                <input type="text" name="first_name" id="first_name" placeholder="Введіть своє ім'я" maxlength="25"  required>
+            </div>
+
+            <div class="checkout-field">
+                <label for="last_name">Введіть прізвище</label>
+                <input type="text" name="last_name" id="last_name" placeholder="Введіть своє прізвище" maxlength="25" required>
+            </div>
+
+            <div class="checkout-field">
+                <label for="phone">Введіть номер телефону</label>
+                <input type="tel" name="phone" id="phone" placeholder="+380..." maxlength="20" required>
+            </div>
+
+            <div class="checkout-field">
+                <label for="delivery_address">Номер відділення Нової пошти</label>
+                <input type="text" name="delivery_address" id="delivery_address" placeholder="Наприклад, відділення №15" maxlength="70" required>
+            </div>
+
+            <button class="checkout-button" type="submit">Підтвердити замовлення</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

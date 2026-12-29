@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <div class="product_detail">
+        <div class="product_image">
+            <img src="{{ products.image.url }}" alt="{{ products.name }}">
+        </div>
+        <div class="product_info">
+            <h1>{{ products.name }}</h1>
+            <p>{{ products.price }}</p>
+            <p>{{ products.description }}</p>
+            <p>Категорія: {{ products.category.name }}</p>
+
+            <form method="post" action="{% url 'add_to_cart' products.id%}">
+                {% csrf_token %}
+                <button class="add-to-cart-btn" type="submit">Додати в кошик</button>
+            </form>
+        </div>
+
+    </div>
+{% endblock %}
